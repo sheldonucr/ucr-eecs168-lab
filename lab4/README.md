@@ -368,11 +368,13 @@ Now you can exit Design Compiler
 exit
 ```
 
-The layout of the adder is made with Fusion Compiler in [Part 4](#lab4-week1-part-4-fusion-compiler-fc-from-rtl-to-layout).
+Making the layout of the adder with Fusion Compiler is optional: see [Part 4](#lab4-week1-part-4-fusion-compiler-fc-from-rtl-to-layout-optional).
 
-## Lab4-Week1: Part 4. Fusion Compiler (FC) from RTL to Layout
+## Lab4-Week1: Part 4. Fusion Compiler (FC) from RTL to Layout (Optional)
 
-In this part you use Synopsys Fusion Compiler (FC) to turn the 4-bit full adder (`fa_4bit`) into a finished layout. FC replaces IC Compiler in this lab. In week 2 you will run the same flow for GCD. FC also does synthesis, so it starts again from the RTL: it does not use your DC netlist from Part 3. It uses the SAED 32 nm libraries.
+This part is optional. It is not part of the deliverables.
+
+In this part you use Synopsys Fusion Compiler (FC) to turn the 4-bit full adder (`fa_4bit`) into a finished layout. FC replaces IC Compiler in this lab. In week 2 you can run the same flow for GCD. FC also does synthesis, so it starts again from the RTL: it does not use your DC netlist from Part 3. It uses the SAED 32 nm libraries.
 
 This section has only what you need to do. Each step has a **Details** link to an explanation of its inputs, what it does, its outputs and what to look at. The explanations are in the [appendix](#appendix-fusion-compiler-flow-in-detail-optional) at the end of this page. Reading them is optional.
 
@@ -437,7 +439,7 @@ make DESIGN=fa_4bit finish
 make DESIGN=fa_4bit outputs
 ```
 
-Always include `DESIGN=...`. Each step is a new FC session, and this is how it knows which design to work on. In week 2 you will use `DESIGN=gcd`.
+Always include `DESIGN=...`. Each step is a new FC session, and this is how it knows which design to work on. For GCD in week 2 you use `DESIGN=gcd`.
 
 | # | Step | What it does | Details |
 | --- | --- | --- | --- |
@@ -461,8 +463,6 @@ make DESIGN=fa_4bit view STAGE=final
 ```
 
 When you are done looking, close the GUI and type `exit` in the terminal.
-
-**For your lab report:** take a screenshot of the `final` stage of the adder.
 
 You can open the other stages too: `elaborated`, `synthesized`, `floorplan`, `placed`, `cts` and `routed`. The [details of each step](#a5-the-eight-steps) say what to look for. Reports are in `reports/<design>/`, and the output files are in `outputs/<design>/`.
 
@@ -822,9 +822,11 @@ write_sdc -nosplit "gcdGCDUnit_const.sdc"
 ```
 
 
-###### Fusion Compiler for GCD
+###### Fusion Compiler for GCD (Optional)
 
-The layout of GCD is made with Fusion Compiler, in the same `lab4_fc` folder as the adder in [Part 4](#lab4-week1-part-4-fusion-compiler-fc-from-rtl-to-layout). You do not need any new files: the GCD Verilog files and settings are already in the package (`rtl/` and `designs/gcd.tcl`).
+This part is optional. It is not part of the deliverables.
+
+The layout of GCD is made with Fusion Compiler, in the same `lab4_fc` folder as the adder in [Part 4](#lab4-week1-part-4-fusion-compiler-fc-from-rtl-to-layout-optional). You do not need any new files: the GCD Verilog files and settings are already in the package (`rtl/` and `designs/gcd.tcl`).
 
 In a new terminal, load the tool first:
 
@@ -856,7 +858,7 @@ What is different from the adder (all set in `designs/gcd.tcl`):
 
 What each step does is the same as for the adder: see the table in [Part 4.2](#42-run-the-flow) and its **Details** links.
 
-Look at the final layout and take a screenshot of it for your lab report:
+Look at the final layout:
 
 ```
 make DESIGN=gcd view STAGE=final
@@ -888,13 +890,9 @@ In this lab4, we introduce Synopsys RTL design toolkit, which are VCS, Design Co
 
   * The result of gate-level for 4-bit full adder, fa_4bit_synthesized.v
 
-  * Final layout of the 4-bit full adder from Fusion Compiler (screenshot of the `final` stage, see [Part 4.3](#43-look-at-the-layout)).
-
 ---- until here for week1 check off
 
 ---- week 2 checkoff from here
-
-  * Final layout of GCD from Fusion Compiler (screenshot of the `final` stage, see [Fusion Compiler for GCD](#fusion-compiler-for-gcd)).
 
   * 5 design compiler report (timing, power, area, reference, and resource)
   
@@ -920,7 +918,7 @@ for example, my UCR Net ID is `tkim049`, so filename should be
 
 `tar -cvzf lab4-[My UCR NET ID].tgz --exclude=lab4_fc.tgz --exclude=ref_data --exclude='*.dlib' ./`
 
-(`--exclude` leaves out the Fusion Compiler package, its libraries and the design databases. They are large and we already have them.)
+(If you did the optional Fusion Compiler part, `--exclude` leaves out its package, libraries and design databases. They are large and we already have them.)
 
 for example, my ucr Net ID is `tkim049`, so do like following
 
@@ -942,7 +940,7 @@ for example, my ucr Net ID is `tkim049`, so do like following
 
 ## Appendix: Fusion Compiler Flow in Detail (optional)
 
-This appendix explains the Fusion Compiler flow that you run for the adder in Part 4 and for GCD in week 2. You do not need it to finish the lab. Read it after you have run the flow, or whenever you want to know what a step is doing. Each step section ends with links back to both flows.
+This appendix explains the optional Fusion Compiler flow for the adder in Part 4 and for GCD in week 2. You do not need it to finish the lab. Read it after you have run the flow, or whenever you want to know what a step is doing. Each step section ends with links back to both flows.
 
 ### A.1 Background
 
@@ -1076,7 +1074,7 @@ Reads the RTL. Command: `make DESIGN=<design> elaborate`. Script: `fc/01_elabora
 
 **Replaces** DC: File → Setup, `analyze`, `elaborate`, `link`, `check_design`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 2: synthesis
 
@@ -1117,7 +1115,7 @@ Synthesizes the RTL into gates. Command: `make DESIGN=<design> synthesis`. Scrip
 
 **Replaces** DC: `create_clock`, `compile` / `compile_ultra`, `report_*`, `write -format verilog`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 3: floorplan
 
@@ -1168,7 +1166,7 @@ ICC's `synthesize_fp_rail` built the power network for you. In FC you describe t
 
 **Replaces** ICC: `derive_pg_connection`, `create_floorplan`, `create_fp_placement`, `synthesize_fp_rail`, `commit_fp_rail`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 4: place
 
@@ -1196,7 +1194,7 @@ Placement. Command: `make DESIGN=<design> place`. Script: `fc/04_place.tcl`.
 
 **Replaces** ICC: `place_opt`, `optimize_fp_timing`, `psynopt`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 5: cts
 
@@ -1227,7 +1225,7 @@ Before this step the clock was *ideal*: it reached every flip-flop at the same m
 
 **Replaces** ICC: `clock_opt -only_cts`, `route_zrt_group`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 6: route
 
@@ -1260,7 +1258,7 @@ Routing. Command: `make DESIGN=<design> route`. Script: `fc/06_route.tcl`.
 
 **Replaces** ICC: `route_opt -initial_route_only`, `route_opt -skip_initial_route`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 7: finish
 
@@ -1280,7 +1278,7 @@ Filler cells. Command: `make DESIGN=<design> finish`. Script: `fc/07_finish.tcl`
 
 **Outputs**
 
-- stage `final`, the stage you take a screenshot of
+- stage `final`, the finished layout
 - in `reports/<design>/`: `07_final_qor.rpt`, `07_final_timing.rpt`, `07_final_area.rpt`, `07_final_power.rpt`, `07_final_drc.rpt`, `07_final_lvs.rpt`
 
 **Look at**
@@ -1291,7 +1289,7 @@ Filler cells. Command: `make DESIGN=<design> finish`. Script: `fc/07_finish.tcl`
 
 **Replaces** ICC: `insert_stdcell_filler`, `route_opt -incremental`.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 #### FC Step 8: outputs
 
@@ -1318,13 +1316,13 @@ Output files. Command: `make DESIGN=<design> outputs`. Script: `fc/08_outputs.tc
 
 **Replaces** ICC: `change_names`, `write_verilog`, `write_sdf`, `write_sdc`, `extract_rc`, `write_parasitics`. FC extracts the wire parasitics by itself and writes them as SPEF. ICC's SBPF format does not exist in FC.
 
-Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd)
+Back to: [Part 4.2 (adder)](#42-run-the-flow) · [Fusion Compiler for GCD](#fusion-compiler-for-gcd-optional)
 
 ### A.6 About GCD timing
 
 The DC part of this lab timed GCD at a typical corner of SAED90. FC checks setup at the *slow* corner of SAED32: 0.95 V and 125 °C. So a small negative slack for the 1 ns clock is possible, and it is not a mistake in your flow.
 
-**Optional experiment.** Do this after you have taken your screenshots.
+**Optional experiment.** Do this after you have finished the GCD flow once.
 
 1. Keep a copy of the 1 ns results: `cp -r reports/gcd reports/gcd_1ns`
 2. Change `CLOCK_PERIOD` in `designs/gcd.tcl` to 1.5.
