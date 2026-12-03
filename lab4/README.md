@@ -916,13 +916,13 @@ for example, my UCR Net ID is `tkim049`, so filename should be
 
 `cd ~/eecs168/lab4-rtl` or you made
 
-`tar -cvzf lab4-[My UCR NET ID].tgz --exclude=lab4_fc.tgz --exclude=ref_data --exclude='*.dlib' ./`
+`tar -cvzf lab4-[My UCR NET ID].tgz --exclude=lab4_fc.tgz --exclude='*.dlib' ./`
 
-(If you did the optional Fusion Compiler part, `--exclude` leaves out its package, libraries and design databases. They are large and we already have them.)
+(If you did the optional Fusion Compiler part, `--exclude` leaves out its package and design databases. They are large and we already have them.)
 
 for example, my ucr Net ID is `tkim049`, so do like following
 
-`tar -cvzf lab4-tkim049.tgz --exclude=lab4_fc.tgz --exclude=ref_data --exclude='*.dlib' ./`
+`tar -cvzf lab4-tkim049.tgz --exclude=lab4_fc.tgz --exclude='*.dlib' ./`
 
 * You need to submit two files (\*.pdf, \*.tgz) in iLearn
 
@@ -960,22 +960,23 @@ lab4_fc/
 ├── designs/           one settings file per design
 │   ├── fa_4bit.tcl
 │   └── gcd.tcl
-├── fc/                Fusion Compiler scripts, one per step
-│   ├── setup.tcl          libraries and common settings
-│   ├── constraints.tcl    clock and I/O timing
-│   ├── 01_elaborate.tcl
-│   ├── 02_synthesis.tcl
-│   ├── 03_floorplan_pg.tcl
-│   ├── 04_place.tcl
-│   ├── 05_cts.tcl
-│   ├── 06_route.tcl
-│   ├── 07_finish.tcl
-│   ├── 08_outputs.tcl
-│   └── view.tcl           opens a saved stage in the GUI
-└── ref_data/          SAED32 NDM libraries, tech file, TLU+ files
+└── fc/                Fusion Compiler scripts, one per step
+    ├── setup.tcl          libraries and common settings
+    ├── constraints.tcl    clock and I/O timing
+    ├── 01_elaborate.tcl
+    ├── 02_synthesis.tcl
+    ├── 03_floorplan_pg.tcl
+    ├── 04_place.tcl
+    ├── 05_cts.tcl
+    ├── 06_route.tcl
+    ├── 07_finish.tcl
+    ├── 08_outputs.tcl
+    └── view.tcl           opens a saved stage in the GUI
 ```
 
 Every script is short. Its header lists the DC or ICC commands it replaces.
+
+The SAED32 libraries and technology files are not in the package. They are installed on Bender in `/usr/local/synopsys/pdk/SAED32_FusionCompiler/ref_data/`, and `fc/setup.tcl` reads them from there. In this appendix, `ref_data/` means that folder.
 
 ### A.3 How the flow works
 
